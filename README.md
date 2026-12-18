@@ -1,4 +1,6 @@
 # Basket Indexer — v5 (Live HTTP File Server)
+> **📱 Android Version — Planned**
+> An Android release of Basket Indexer is currently in the planning stage so you can browse and manage your indexed files directly on mobile. Development will take some time, so this repository remains focused on the Windows/Python server for now. Updates will be posted here once progress begins—stay tuned!
 
 Version 5 of the Basket Indexer series (`escuiduniverse/basket-indexer-5`), upgrading the static HTML generator into a live, threaded Python HTTP file server with Windows startup automation.
 
