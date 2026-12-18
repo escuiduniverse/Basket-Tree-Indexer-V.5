@@ -44,3 +44,42 @@ If no arguments are passed, it serves the current working directory on port 8080
 * **Tree Filtering (`render_tree`):** Skips hidden directories starting with `.` and excludes `serve_tree.py` from file listings, encodes root-relative links (`encode_rel_href`), handles `PermissionError` with `NO ACCESS`, and opens file links in a new tab.
   
 * **Keep-Alive Script (`start_tree.bat`):** Changes into the script directory, runs `python serve_tree.py "C:\path\to\folder" 8080`, waits 5 seconds (`timeout /t 5 /nobreak >nul`), and loops back to `:loop` so it restarts automatically if interrupted.
+
+## Remote Access with Tailscale (Browse Anywhere)
+
+Because `serve_tree.py` listens on `0.0.0.0` (default port `8080`), you can access your file tree securely from any of your devices over a private **Tailscale** network—no router port forwarding required.
+
+### 1. Install and connect Tailscale
+1. Install **Tailscale** on the Windows PC running `serve_tree.py` and sign in.
+2. Install **Tailscale** on your phone, laptop, or other client device and sign in to the same Tailscale account.
+
+### 2. Find your PC's Tailscale address
+On the Windows host PC, check your Tailscale IP (it starts with `100.x.y.z`) or MagicDNS machine name:
+- Open the Tailscale app and copy your device's **100.x.y.z** IP (or hostname).
+- Or run in PowerShell:
+  ```powershell
+  tailscale ip -4
+  ```
+### 3. Allow port 8080 through Windows Firewall (if needed)
+If your other devices time out when loading the page, allow inbound TCP traffic on port 8080 (ideally scoped to Tailscale's interface or Private profile):
+
+**1** Open Windows Defender Firewall with Advanced Security.
+
+**2** Click Inbound Rules > New Rule....
+
+**3** Choose Port > TCP, enter 8080, and select Allow the connection.
+
+**4** Apply it to Private (and Domain if used), then name it something like Basket Indexer v5 (8080).
+
+### 4. Open your file server remotely
+Make sure serve_tree.py (or your start_tree.bat Task Scheduler task) is running, then open your browser on any connected Tailscale device and go to:
+
+```poweshell
+  http://<YOUR-TAILSCALE-IP>:8080
+```
+  (Or http://<YOUR-PC-NAME>:8080 if MagicDNS is enabled.)
+
+### Quick Troubleshooting
+**Verify the server is listening:** Run netstat -ano | findstr :8080 in PowerShell on the host PC to confirm Python is active on port 8080.
+
+**Keep it private:** Only your Tailscale devices can reach this 100.x.y.z address—do not forward port 8080 to the public internet on your router.
