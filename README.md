@@ -21,17 +21,17 @@ If no arguments are passed, it serves the current working directory on port 8080
 
 ## Run Continuously on Windows Startup
 
-- **1.** Edit the paths in start_tree.bat to match where serve_tree.py lives and the folder you want to share.
+**1.** Edit the paths in start_tree.bat to match where serve_tree.py lives and the folder you want to share.
 
-- **2.** Press Win + R, run taskschd.msc, and click Create Task... (e.g., ServeTree).
+**2.** Press Win + R, run taskschd.msc, and click Create Task... (e.g., ServeTree).
 
-- **3.** Under General, check Run whether user is logged in or not if you want it active before sign-in.
+**3.** Under General, check Run whether user is logged in or not if you want it active before sign-in.
 
-- **4.** Under Triggers, add At startup.
+**4.** Under Triggers, add At startup.
 
-- **5.** Under Actions, set Start a program to start_tree.bat (and optionally set Start in to your shared folder).
+**5.** Under Actions, set Start a program to start_tree.bat (and optionally set Start in to your shared folder).
 
-- **6.** Under Settings, uncheck Stop the task if it runs longer than... so it stays running.
+**6.** Under Settings, uncheck Stop the task if it runs longer than... so it stays running.
 
 ### Check If It's Running (PowerShell)
   ```bash
