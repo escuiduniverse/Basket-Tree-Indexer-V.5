@@ -63,13 +63,13 @@ On the Windows host PC, check your Tailscale IP (it starts with `100.x.y.z`) or 
 ### 3. Allow port 8080 through Windows Firewall (if needed)
 If your other devices time out when loading the page, allow inbound TCP traffic on port 8080 (ideally scoped to Tailscale's interface or Private profile):
 
-**1** Open Windows Defender Firewall with Advanced Security.
+**1.** Open Windows Defender Firewall with Advanced Security.
 
-**2** Click Inbound Rules > New Rule....
+**2.** Click Inbound Rules > New Rule....
 
-**3** Choose Port > TCP, enter 8080, and select Allow the connection.
+**3.** Choose Port > TCP, enter 8080, and select Allow the connection.
 
-**4** Apply it to Private (and Domain if used), then name it something like Basket Indexer v5 (8080).
+**4.** Apply it to Private (and Domain if used), then name it something like Basket Indexer v5 (8080).
 
 ### 4. Open your file server remotely
 Make sure serve_tree.py (or your start_tree.bat Task Scheduler task) is running, then open your browser on any connected Tailscale device and go to:
