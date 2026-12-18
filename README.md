@@ -80,6 +80,6 @@ Make sure serve_tree.py (or your start_tree.bat Task Scheduler task) is running,
   (Or http://<YOUR-PC-NAME>:8080 if MagicDNS is enabled.)
 
 ### Quick Troubleshooting
-**Verify the server is listening:** Run netstat -ano | findstr :8080 in PowerShell on the host PC to confirm Python is active on port 8080.
+**Verify the server is listening:** Run `netstat -ano | findstr :8080` in PowerShell on the host PC to confirm Python is active on port `8080`.
 
-**Keep it private:** Only your Tailscale devices can reach this 100.x.y.z address—do not forward port 8080 to the public internet on your router.
+**Keep it private:** Only your Tailscale devices can reach this `100.x.y.z` address—do not forward port `8080` to the public internet on your router.
