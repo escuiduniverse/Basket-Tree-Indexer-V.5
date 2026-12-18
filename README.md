@@ -15,9 +15,9 @@ Version 5 of the Basket Indexer series (`escuiduniverse/basket-indexer-5`), upgr
 
 ### Run Manually
 ```bash
-python serve_tree.py "C:\path\to\folder" 8080
+python serve_tree.py "C:\path\to\share" 8080
 ```
-If no arguments are passed, it serves the current working directory on port 8080. Open http://localhost:8080 in your browser (or your PC's local IP on port 8080 from another device on the same network).
+If no arguments are passed, it serves the current working directory on port `8080`. Open `http://localhost:8080` in your browser (or your PC's local IP on port 8080 from another device on the same network).
 
 ## Run Continuously on Windows Startup
 
