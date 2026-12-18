@@ -43,4 +43,4 @@ If no arguments are passed, it serves the current working directory on port 8080
   
 * **Tree Filtering (`render_tree`):** Skips hidden directories starting with `.` and excludes `serve_tree.py` from file listings, encodes root-relative links (`encode_rel_href`), handles `PermissionError` with `NO ACCESS`, and opens file links in a new tab.
   
-* **Keep-Alive Script (`start_tree.bat`):** Changes into the script directory, runs `python serve_tree.py "G:\FILES" 8080`, waits 5 seconds (`timeout /t 5 /nobreak >nul`), and loops back to `:loop` so it restarts automatically if interrupted.
+* **Keep-Alive Script (`start_tree.bat`):** Changes into the script directory, runs `python serve_tree.py "C:\path\to\folder" 8080`, waits 5 seconds (`timeout /t 5 /nobreak >nul`), and loops back to `:loop` so it restarts automatically if interrupted.
